@@ -1,0 +1,35 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  margin: 0;
+  color: #616161;
+}
+
+.list-container {
+  background: var(--mat-sys-surface-container);
+  border-radius: 12px;
+  padding: 16px 16px 8px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  margin-top: 16px;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.list-header .title {
+  font-weight: 700;
+}
+
+mat-progress-spinner {
+  margin-left: 8px;
+}

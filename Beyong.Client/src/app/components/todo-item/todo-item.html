@@ -1,0 +1,81 @@
+<mat-card class="todo-card">
+  <mat-accordion>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <div class="summary">
+          <div class="title-group">
+            <div class="title-row">
+              <span class="title">{{ todo.title }}</span>
+              @if (todo.isCompleted) {
+                <span class="badge success">Completado</span>
+              }
+            </div>
+            <div class="meta">Categoría: {{ todo.category }}</div>
+            <div class="description"> {{ todo.description }}</div>
+          </div>
+          <div class="status-group">
+            <div class="progress-row">
+              <mat-progress-bar [value]="todo.cumulativePercent"></mat-progress-bar>
+              <span class="progress-label">{{ progressLabel }}</span>
+              @if (refreshing) {
+                <mat-progress-spinner
+                  diameter="20"
+                  strokeWidth="3"
+                  mode="indeterminate"></mat-progress-spinner>
+              }
+            </div>
+            <div class="actions">
+              <button mat-icon-button color="primary" (click)="$event.stopPropagation(); addProgression.emit(todo)"
+                      [disabled]="registeringProgression || refreshing">
+                @if (!registeringProgression) {
+                  <mat-icon>add</mat-icon>
+                } @else {
+                  <mat-progress-spinner
+                    diameter="24"
+                    mode="indeterminate"></mat-progress-spinner>
+                }
+              </button>
+              <button mat-icon-button color="accent" (click)="$event.stopPropagation(); editDescription.emit(todo)"
+                      [disabled]="updatingDescription || refreshing">
+                @if (!updatingDescription) {
+                  <mat-icon>edit</mat-icon>
+                } @else {
+                  <mat-progress-spinner
+                    diameter="24"
+                    mode="indeterminate"></mat-progress-spinner>
+                }
+              </button>
+              <button mat-icon-button color="warn" (click)="$event.stopPropagation(); delete.emit(todo)"
+                      [disabled]="deleting || refreshing">
+                @if (!deleting) {
+                  <mat-icon>delete</mat-icon>
+                } @else {
+                  <mat-progress-spinner
+                    diameter="24"
+                    mode="indeterminate"></mat-progress-spinner>
+                }
+              </button>
+            </div>
+          </div>
+        </div>
+      </mat-expansion-panel-header>
+
+      <div class="content">
+        <div class="progression-title">Progresiones</div>
+        @if ((todo.progressions?.length ?? 0) > 0) {
+          @for (progression of todo.progressions; track progression.date) {
+            <div class="progression">
+              <div class="progression-info">
+                <div class="date">{{ progression.date | date:'mediumDate' }}</div>
+                <div class="percent">{{ progression.percent }}%</div>
+              </div>
+              <mat-progress-bar color="accent" [value]="progression.percent"></mat-progress-bar>
+            </div>
+          }
+        } @else {
+          <div class="empty">Sin progresiones registradas</div>
+        }
+      </div>
+    </mat-expansion-panel>
+  </mat-accordion>
+</mat-card>
